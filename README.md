@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="plugins/frijolito/assets/icon.png" alt="Frijolito" width="120">
+  <img src="plugins/frijolito/.claude-plugin/icon.png" alt="Frijolito" width="120">
 </p>
 
 <h1 align="center">Frijolito plugins for Claude</h1>

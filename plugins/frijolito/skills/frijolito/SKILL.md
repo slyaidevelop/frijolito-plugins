@@ -59,6 +59,6 @@ Report the verdict plainly:
 
 A `VALID` receipt that is expired or revoked was issued by Frijolito but no longer stands. Say so. A demo receipt is a test record: say it is a demo.
 
-Each UTC day Frijolito signs one root over that day's receipts and anchors it in Bitcoin. If the answer says the receipt is in a daily root, mention it. A receipt from today may not be sealed yet, which is normal.
+Each UTC day Frijolito signs one root over that day's receipts. If the answer says the receipt is in a daily root, mention it. A receipt from today may not be sealed yet, which is normal.
 
 This plugin does not record new receipts.
