@@ -1,7 +1,7 @@
 {
   "name": "frijolito",
   "displayName": "Frijolito",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Ask Frijolito, file and follow requests with the team, and verify signed receipts. Verifying needs no account and no key.",
   "author": {
     "name": "Frijolito",
@@ -19,7 +19,6 @@
     "verification",
     "proof"
   ],
-  "icon": "./assets/icon.png",
   "documentationUrl": "https://github.com/slyaidevelop/frijolito-plugins/blob/main/plugins/frijolito/README.md",
   "supportUrl": "https://frijolito.app",
   "privacyPolicyUrl": "https://frijolito.app/privacy",

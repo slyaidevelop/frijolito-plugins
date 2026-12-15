@@ -2,10 +2,6 @@
 
 Ask Frijolito, follow your requests, and verify signed receipts from Claude Code.
 
-![Asking Frijolito from Claude Code](assets/listing/1-ask.png)
-
----
-
 ## Install
 
 ```
@@ -38,11 +34,7 @@ There are two kinds of receipt, and they prove different things:
 - **`FJ-` receipts** are self-reported. The caller tells Frijolito what happened and Frijolito signs that record. A valid `FJ-` receipt proves what was reported, by whom and when, and that it hasn't been changed since. It does not prove that the event happened or that its claims are true.
 - **`FJ2-` receipts** come from a connector that reports an outside event, such as a Shopify order event, instead of from the caller. The prefix alone doesn't prove independent observation: Claude reports what each receipt's own evidence says about its source, separately from whether its signature checks out.
 
-![Verifying a receipt in one line](assets/listing/2-verify.png)
-
-A VALID verdict means the record is intact and Frijolito issued it. It also says whether the receipt is sealed in a daily root anchored in Bitcoin.
-
-The images on this page are illustrations. The receipt they show is a real demo receipt that anyone can verify.
+A VALID verdict means the record is intact and Frijolito issued it. It also says whether the receipt is sealed in that day's signed root.
 
 ## What it connects to
 
