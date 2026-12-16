@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Frijolito",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Ask Frijolito anything and verify a Frijolito receipt from any page.",
   "homepage_url": "https://frijolito.app",
   "icons": {
@@ -24,7 +24,13 @@
     "service_worker": "background.js",
     "type": "module"
   },
-  "permissions": ["sidePanel", "contextMenus", "storage"],
-  "host_permissions": ["https://frijolito.app/*"],
+  "permissions": [
+    "sidePanel",
+    "contextMenus",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://frijolito.app/*"
+  ],
   "minimum_chrome_version": "116"
 }

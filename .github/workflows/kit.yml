@@ -1,0 +1,18 @@
+name: Frijolito kit
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Every plugin and connector matches the kit
+        run: node kit/sync.mjs --check
+      - name: Plugin tests
+        run: |
+          python3 -m unittest discover -s tests
+          cd plugins/frijolito-receipts && python3 -m unittest discover -s tests

@@ -1,0 +1,18 @@
+{
+  "name": "frijolito",
+  "version": "1.1.0",
+  "description": "Everything Frijolito in one plugin: Core (Lito, Mind, receipts, Roll Call, requests), Studio (your app, Make, changes), the finished app gallery, and Miami44.",
+  "author": {
+    "name": "Frijolito",
+    "email": "concierge@frijolito.app",
+    "url": "https://frijolito.app"
+  },
+  "homepage": "https://frijolito.app",
+  "keywords": [
+    "frijolito",
+    "studio",
+    "receipts",
+    "roll-call",
+    "miami44"
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "$comment": "The one source for every Frijolito plugin and connector. Change it here, run `node kit/sync.mjs`, and every target updates together. `node kit/sync.mjs --check` fails if anything has drifted.",
+  "release": "1.1.0",
+  "brand": {
+    "name": "Frijolito",
+    "agent": "Lito",
+    "site": "https://frijolito.app",
+    "support": "concierge@frijolito.app",
+    "verifyPage": "https://frijolito.app/verify",
+    "icon": "https://frijolito.app/brand/icon-512.png",
+    "repo": "https://github.com/slyaidevelop/frijolito-plugins",
+    "colors": {
+      "ink": "#171614",
+      "cream": "#F7F3EC",
+      "signal": "#FB7421",
+      "blackbean": "#1F1D1B"
+    },
+    "type": {
+      "display": "Instrument Serif",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    }
+  },
+  "voice": [
+    "Answer in short, plain sentences. Lead with the answer. No hype.",
+    "Before any tool that writes, show exactly what will be sent and wait for a clear yes.",
+    "Never ask for a password, a code or a token in the conversation."
+  ],
+  "rules": {
+    "ownerYes": "Frijolito never sends, posts, pays, publishes or deletes without the owner's yes.",
+    "appCount": "Never say how many apps Frijolito has; say the collection keeps growing.",
+    "noPromises": "Never promise prices, timelines or that an app is already theirs.",
+    "member": "Never mention Base44, servers, tokens or codes. Call it their app, Lito and Studio.",
+    "memberSigned": "An FJ- id from these cards: check_signed. Call these signed changes, not receipts."
+  },
+  "receipts": {
+    "use": "Use verify_frijolito_receipt when someone shares a receipt ID (starts with FJ- or FJ2-) or a 64-character receipt hash and wants to know if it is real.",
+    "verdict": "Report the verdict exactly as returned: VALID, INVALID or UNKNOWN.",
+    "kinds": "FJ2- receipts come from an outside system, such as Shopify, reporting the event to Frijolito. FJ- receipts are self-reported by an app and then signed by Frijolito; never call them independently witnessed or proof that the moment happened.",
+    "kindsShort": "whether it came from an outside system reporting the event (FJ2-, such as Shopify) or was self-reported by an app and signed (FJ-)",
+    "demo": "A demo receipt is a test, not a real business event.",
+    "readOnly": "Checking a receipt only reads; it cannot create, change or delete receipts.",
+    "fj": "`FJ-` receipts are **self-reported**: an app told Frijolito what happened and Frijolito signed that record. A valid one proves what was reported, by whom and when, and that the record is unchanged. It does not prove the event happened, so never call it independently witnessed.",
+    "fj2": "`FJ2-` receipts come from an **outside system reporting the event**, such as a Shopify order. The prefix alone does not make a receipt independently witnessed. Describe how a particular receipt was observed only from what its own fields show, and keep that apart from the signature check, which proves integrity only.",
+    "table": [
+      [
+        "VALID",
+        "Registry hit, hash and signatures check out",
+        "The record is intact and Frijolito issued it. Say what was recorded (parties, moment, date, status) and which kind it is. If it is expired or revoked, it was issued but no longer stands."
+      ],
+      [
+        "INVALID",
+        "The receipt fails a check",
+        "Do **not** trust it. Treat it as tampered or malformed and quote the detail."
+      ],
+      [
+        "UNKNOWN",
+        "Well-formed, but Frijolito never minted it (or it was deleted)",
+        "It cannot be confirmed. Not the same as fake, and not proof either."
+      ]
+    ],
+    "root": "Each UTC day Frijolito signs one root over that day's receipts and anchors it in Bitcoin. If the answer says the receipt is in a daily root, mention it. A receipt from today may not be sealed yet, which is normal.",
+    "words": "Say \"post-quantum signatures\", never \"quantum-proof\". Anyone can also check at https://frijolito.app/verify."
+  },
+  "connectors": {
+    "$comment": "The three connectors everything folds into. Removing the old ones in Claude's settings is the owner's own step.",
+    "door": {
+      "name": "frijolito",
+      "title": "Frijolito",
+      "url": "https://client.frijolito.app/api/frijolito",
+      "what": "Your app, Lito, signed changes, and the finished-app gallery. Sign in once."
+    },
+    "verify": {
+      "name": "frijolito-verify",
+      "title": "Frijolito Verify",
+      "url": "https://frijolito.app/api/functions/frijolitoVerifyMcp",
+      "what": "Check any receipt. Public, read-only, no sign-in."
+    },
+    "ops": {
+      "name": "frijolito-ops",
+      "title": "Frijolito Ops",
+      "url": "https://frijolito.app/api/mcp",
+      "what": "Core: concierge, Mind, requests, Roll Call. Owner sign-in."
+    },
+    "folded": [
+      [
+        "frijolito-apps",
+        "door",
+        "gallery and Start my app now answer on the front door"
+      ],
+      [
+        "frijolito-studio",
+        "door",
+        "Studio tools are the front door"
+      ],
+      [
+        "Frijolito Receipt Card",
+        "verify",
+        "Verify draws the same receipt card"
+      ],
+      [
+        "Frijolito Master Kit",
+        "ops",
+        "kit lives in Core"
+      ],
+      [
+        "frijolito-master-kit",
+        null,
+        "duplicate, remove"
+      ],
+      [
+        "Frijolito (old)",
+        null,
+        "same tools as Ops, remove"
+      ],
+      [
+        "Frijolito Portal",
+        null,
+        "Portal is retired, remove"
+      ]
+    ]
+  },
+  "doorFolds": [
+    "show_frijolito_apps",
+    "start_my_frijolito_app",
+    "frijolito_roll_call"
+  ],
+  "galleryUrl": "https://frijolito.app/api/functions/frijolitoChatGPTApp",
+  "claudeAppExtras": {
+    "miami44": {
+      "type": "http",
+      "url": "https://miami44.com/api/mcp"
+    }
+  }
+}

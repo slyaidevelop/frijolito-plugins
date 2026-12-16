@@ -57,7 +57,7 @@ class DirectoryRulesTest(unittest.TestCase):
         market = json.loads(read(REPO, ".claude-plugin", "marketplace.json"))
         entry = next(p for p in market["plugins"] if p["name"] == "frijolito")
         self.assertEqual((manifest["name"], manifest["displayName"]), ("frijolito", "Frijolito"))
-        self.assertEqual(manifest["version"], "0.7.0")
+        self.assertEqual(manifest["version"], json.load(open(os.path.join(REPO, "kit", "kit.json")))["release"])
         self.assertEqual(entry["version"], manifest["version"])
         self.assertEqual(entry["source"], "./plugins/frijolito")
         self.assertTrue(os.path.isfile(os.path.join(PLUGIN, manifest["icon"])))

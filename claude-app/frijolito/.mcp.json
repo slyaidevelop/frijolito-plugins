@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "frijolito": {
+      "type": "http",
+      "url": "https://client.frijolito.app/api/frijolito"
+    },
+    "frijolito-verify": {
+      "type": "http",
+      "url": "https://frijolito.app/api/functions/frijolitoVerifyMcp"
+    },
+    "frijolito-ops": {
+      "type": "http",
+      "url": "https://frijolito.app/api/mcp"
+    },
+    "miami44": {
+      "type": "http",
+      "url": "https://miami44.com/api/mcp"
+    }
+  }
+}

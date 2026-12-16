@@ -5,6 +5,7 @@ import importlib.util
 import json
 import os
 import unittest
+KIT_RELEASE = __import__("json").load(open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "../../../kit/kit.json")))["release"]
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SPEC = importlib.util.spec_from_file_location("server", os.path.join(HERE, "..", "server", "frijolito_receipts_mcp.py"))
@@ -105,7 +106,7 @@ class StdioProtocolTest(unittest.TestCase):
             server.handle({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
         finally:
             server._send = real
-        self.assertEqual(sent[0]["result"]["serverInfo"]["version"], "0.6.0")
+        self.assertEqual(sent[0]["result"]["serverInfo"]["version"], KIT_RELEASE)
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 {
   "name": "frijolito",
   "displayName": "Frijolito",
-  "version": "0.7.0",
+  "version": "1.1.0",
   "description": "Ask Frijolito, file and follow requests with the team, and verify signed receipts. Verifying needs no account and no key.",
   "author": {
     "name": "Frijolito",

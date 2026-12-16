@@ -44,21 +44,23 @@ Frijolito keeps **signed receipts, not payments**. No money moves through these 
 
 Verify with `verify_frijolito_receipt` on the `frijolito-verify` server. Pass exactly one of `receipt_id` (`FJ-…` or `FJ2-…`) or `receipt_hash` (64 lowercase hex).
 
+<!-- kit:receipts -->
 Two kinds of receipt prove different things. Never blur them:
 
-- `FJ-` receipts are **self-reported**: the caller told Frijolito what happened and Frijolito signed that record. A valid one proves what was reported, by whom and when, and that the record is unchanged. It does not prove the event happened or that its claims are true.
-- `FJ2-` receipts come from a **connector that reports an outside event**, such as a Shopify order event. The prefix alone does not make a receipt independently witnessed. Describe how a particular receipt was observed only from what its own fields show, and keep that apart from the signature check, which proves integrity only.
+- `FJ-` receipts are **self-reported**: an app told Frijolito what happened and Frijolito signed that record. A valid one proves what was reported, by whom and when, and that the record is unchanged. It does not prove the event happened, so never call it independently witnessed.
+- `FJ2-` receipts come from an **outside system reporting the event**, such as a Shopify order. The prefix alone does not make a receipt independently witnessed. Describe how a particular receipt was observed only from what its own fields show, and keep that apart from the signature check, which proves integrity only.
 
 Report the verdict plainly:
 
 | Verdict | Meaning | What to tell the user |
 |---|---|---|
-| `VALID` | Registry hit, hash and signatures check out | The record is intact and Frijolito issued it. Say what was recorded and when, and which kind it is. |
+| `VALID` | Registry hit, hash and signatures check out | The record is intact and Frijolito issued it. Say what was recorded (parties, moment, date, status) and which kind it is. If it is expired or revoked, it was issued but no longer stands. |
 | `INVALID` | The receipt fails a check | Do **not** trust it. Treat it as tampered or malformed and quote the detail. |
-| `UNKNOWN` | Well-formed, but Frijolito never minted it (or it was deleted) | It cannot be confirmed. This is not the same as "fake", but it is not proof either. |
+| `UNKNOWN` | Well-formed, but Frijolito never minted it (or it was deleted) | It cannot be confirmed. Not the same as fake, and not proof either. |
 
-A `VALID` receipt that is expired or revoked was issued by Frijolito but no longer stands. Say so. A demo receipt is a test record: say it is a demo.
+A demo receipt is a test, not a real business event. Each UTC day Frijolito signs one root over that day's receipts and anchors it in Bitcoin. If the answer says the receipt is in a daily root, mention it. A receipt from today may not be sealed yet, which is normal.
 
-Each UTC day Frijolito signs one root over that day's receipts and anchors it in Bitcoin. If the answer says the receipt is in a daily root, mention it. A receipt from today may not be sealed yet, which is normal.
+Say "post-quantum signatures", never "quantum-proof". Anyone can also check at https://frijolito.app/verify.
+<!-- /kit:receipts -->
 
 This plugin does not record new receipts.

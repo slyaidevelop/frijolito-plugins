@@ -19,6 +19,16 @@
 | [**Frijolito for Chrome**](chrome) | Ask Frijolito anything and verify a receipt from any page, in Chrome's side panel. |
 | [**frijolito** for Gemini](#gemini) | Verify receipts, read your Frijolito context, and file or follow requests with the team, from Gemini CLI. |
 
+## Connectors
+
+Everything Frijolito reaches a chat through three connectors:
+
+<!-- kit:connectors -->
+- **Frijolito** (`https://client.frijolito.app/api/frijolito`): Your app, Lito, signed changes, and the finished-app gallery. Sign in once.
+- **Frijolito Verify** (`https://frijolito.app/api/functions/frijolitoVerifyMcp`): Check any receipt. Public, read-only, no sign-in.
+- **Frijolito Ops** (`https://frijolito.app/api/mcp`): Core: concierge, Mind, requests, Roll Call. Owner sign-in.
+<!-- /kit:connectors -->
+
 ## Install
 
 In Claude Code:
@@ -58,6 +68,14 @@ It connects to Frijolito's MCP server at `https://frijolito.app/api/mcp` and onl
 ## Chrome
 
 Load the [`chrome`](chrome) folder unpacked from `chrome://extensions`, or install it from the Chrome Web Store once it is listed. See the [Chrome README](chrome/README.md).
+
+## One kit, one release
+
+Every plugin and connector reads its brand, voice, receipt wording and version from [`kit/kit.json`](kit/kit.json). Change the kit, run `node kit/sync.mjs`, and every target updates together under one release number. `node kit/sync.mjs --check` fails if anything has drifted, and runs on every change.
+
+Release <!-- kit:release -->
+**1.1.0**
+<!-- /kit:release -->
 
 ## Support
 

@@ -31,7 +31,10 @@ Pass exactly one of `receipt_id` (`FJ-…` or `FJ2-…`) or `receipt_hash` (64 l
 - `INVALID`: do not trust it. Quote the detail.
 - `UNKNOWN`: well formed, but Frijolito never minted it. Not proof either way.
 
-`FJ2-` receipts are witnessed from outside (for example a Shopify order). `FJ-` receipts are reported by an app and signed by Frijolito; never call them independently witnessed.
+<!-- kit:receipt-kinds -->
+- `FJ-` receipts are **self-reported**: an app told Frijolito what happened and Frijolito signed that record. A valid one proves what was reported, by whom and when, and that the record is unchanged. It does not prove the event happened, so never call it independently witnessed.
+- `FJ2-` receipts come from an **outside system reporting the event**, such as a Shopify order. The prefix alone does not make a receipt independently witnessed. Describe how a particular receipt was observed only from what its own fields show, and keep that apart from the signature check, which proves integrity only.
+<!-- /kit:receipt-kinds -->
 
 ## Sign in
 

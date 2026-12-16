@@ -1,7 +1,7 @@
 {
   "name": "frijolito-receipts",
   "displayName": "Frijolito Receipts",
-  "version": "0.6.0",
+  "version": "1.1.0",
   "description": "For developers, in Claude Code. Record signed, self-reported receipts with an API key, verify receipts locally, and optionally leave a receipt for each tool call.",
   "author": {
     "name": "Frijolito",

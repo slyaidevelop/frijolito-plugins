@@ -5,6 +5,7 @@ import json
 import os
 import re
 import unittest
+KIT_RELEASE = __import__("json").load(open(__import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "../../../kit/kit.json")))["release"]
 
 PLUGIN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 REPO = os.path.join(PLUGIN, "..", "..")
@@ -21,7 +22,7 @@ class VersionTest(unittest.TestCase):
         market = json.loads(read(REPO, ".claude-plugin", "marketplace.json"))
         entry = next(p for p in market["plugins"] if p["name"] == "frijolito-receipts")
         server = re.search(r'SERVER_VERSION = "([^"]+)"', read(PLUGIN, "server", "frijolito_receipts_mcp.py")).group(1)
-        self.assertEqual(manifest["version"], "0.6.0")
+        self.assertEqual(manifest["version"], KIT_RELEASE)
         self.assertEqual(entry["version"], manifest["version"])
         self.assertEqual(server, manifest["version"])
 
