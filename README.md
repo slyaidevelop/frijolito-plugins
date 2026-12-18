@@ -5,8 +5,10 @@
 <h1 align="center">Frijolito plugins for Claude</h1>
 
 <p align="center">
-  <a href="https://frijolito.app">Frijolito</a> plugins for Claude Code, Gemini and Chrome.
+  <a href="https://frijolito.app">Frijolito</a> plugins for Claude Code, Gemini and Chrome: agent trust and signed action receipts, MIT License.
 </p>
+
+<p align="center">Open receipt skills and the independent checker: <a href="https://github.com/slyaidevelop/frijolito-skills">slyaidevelop/frijolito-skills</a></p>
 
 ---
 
