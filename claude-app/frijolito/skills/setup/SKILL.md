@@ -22,12 +22,13 @@ signed-in member connection. Follow the user's existing objective through setup.
    authorization code, token, API key, or verification code in chat. Do not
    register a new account, create a duplicate plugin, or replace OAuth with a
    shared service credential.
-4. After connection, inspect the available tools again. Select the narrowest
-   non-sensitive read whose server-enforced current-user scope is known. If
-   `invoke_frijolito_connection_status` (or a host-prefixed alias of
-   `frijolito_connection_status`) is exposed, it is a suitable first check.
-   Inspect discovery rather than assuming the exact host-prefixed name.
-   Never fabricate a tool call.
+4. After connection, inspect the available tools again and pick the narrowest
+   read that only returns the signed-in member's own data. On Frijolito Ops,
+   `invoke_my_frijolito_context` (host-prefixed, e.g. `frijolito-ops__...`) is
+   a good first check. Portal's `invoke_frijolito_connection_status` belongs to
+   a retired connector: if it is the only status tool exposed, the member is on
+   the old setup (see the last section). Inspect discovery rather than assuming
+   the exact host-prefixed name. Never fabricate a tool call.
 5. Make the read. A successful connection requires a successful authorized
    result for the signed-in user, not just a tool listing or HTTP 200 envelope.
    Do not query arbitrary identities or raw entities to guess an account link.
@@ -35,6 +36,11 @@ signed-in member connection. Follow the user's existing objective through setup.
    check does not establish access to projects, requests, or receipts. On a
    denial, expired grant, or revocation, stop dependent calls and explain the
    next connection step.
+7. End with one short status card: which connectors answered, read-only or
+   not, and anything the read could not show (for example which email the
+   member signed in with, if no tool returns it). If the read comes back empty
+   (no profile, no projects), do not stop there: offer one next step, such as
+   starting their app with Lito or filling in their profile.
 
 ## Keep setup understandable
 
@@ -57,7 +63,9 @@ until the authorized read succeeds. Keep sensitive records out of onboarding.
 <!-- /kit:connectors -->
 
 Older Frijolito connectors (Portal, Receipt Card, Master Kit, frijolito-apps,
-frijolito-studio) fold into these three. Removing an old one in the chat app's
+frijolito-studio) fold into these three. If the session shows the same tools
+twice (for example an old "Frijolito" next to Frijolito Ops), use the one listed
+above and tell the member which old one to remove. Removing an old one in the chat app's
 settings is the member's own step: name it, never do it for them. Prepare an
 unsubmitted brief when an action isn't offered. Do not request a new credential
 or access grant as a workaround.
