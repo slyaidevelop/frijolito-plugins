@@ -58,7 +58,7 @@ Report the verdict plainly:
 | `INVALID` | The receipt fails a check | Do **not** trust it. Treat it as tampered or malformed and quote the detail. |
 | `UNKNOWN` | Well-formed, but Frijolito never minted it (or it was deleted) | It cannot be confirmed. Not the same as fake, and not proof either. |
 
-A demo receipt is a test, not a real business event. Each UTC day Frijolito signs one root over that day's receipts and anchors it in Bitcoin. If the answer says the receipt is in a daily root, mention it. A receipt from today may not be sealed yet, which is normal.
+A demo receipt is a test, not a real business event. Each UTC day Frijolito signs one root over that day's receipts. If the answer says the receipt is in a daily root, mention it. A receipt from today may not be sealed yet, which is normal.
 
 Say "post-quantum signatures", never "quantum-proof". Anyone can also check at https://frijolito.app/verify.
 <!-- /kit:receipts -->

@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 
-const OUT = path.join(__dirname, '..', '..', 'plugins', 'frijolito', 'assets', 'listing');
+const OUT = path.join(__dirname, 'out');
 
 (async () => {
   const src = pathToFileURL(path.join(__dirname, 'listing.html')).href;

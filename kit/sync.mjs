@@ -6,8 +6,11 @@
 //   --core <path> --studio <path>     also write (or check) the generated module
 //                                     inside a Core or Studio checkout
 //
+// kit/release.mjs calls this for a release; you rarely need to run it by hand.
+//
 // Targets: kit blocks in Markdown (<!-- kit:name --> ... <!-- /kit:name -->),
-// the version in every manifest, the Claude app plugin's .mcp.json and ZIP,
+// the version in every manifest, the icons, the Claude app plugin's .mcp.json and
+// ZIP, the Chrome ZIP, the MCP Registry entries (kit/registry/*.json),
 // and frijolitoKit.ts (Core) / frijolitoKit.js (Studio). No dependencies.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
@@ -96,15 +99,25 @@ json(join(REPO, 'chrome/manifest.json'), (v) => { v.version = R; });
 { const p = join(REPO, 'plugins/frijolito-receipts/server/frijolito_receipts_mcp.py');
   out.set(p, read(p).replace(/^SERVER_VERSION = "[^"]*"$/m, `SERVER_VERSION = "${R}"`)); }
 
+for (const [from, places] of Object.entries(KIT.icons)) if (from !== '$comment') for (const to of places) out.set(join(REPO, to), readFileSync(join(REPO, from)));
+
+for (const [id, r] of Object.entries(KIT.registry)) if (id !== '$comment') out.set(join(REPO, 'kit/registry', `${id}.json`), JSON.stringify({
+  $schema: 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json',
+  name: r.name, title: r.title, description: r.description, version: R,
+  repository: { url: KIT.brand.repo, source: 'github' }, websiteUrl: r.website,
+  remotes: [{ type: 'streamable-http', url: C[r.connector].url }],
+}, null, 2) + '\n');
+
 const APP = join(REPO, 'claude-app/frijolito');
 json(join(APP, '.claude-plugin/plugin.json'), (v) => { v.version = R; v.author = { name: KIT.brand.name, email: KIT.brand.support, url: KIT.brand.site }; });
 const extras = KIT.claudeAppExtras || {};
 out.set(join(APP, '.mcp.json'), JSON.stringify({ mcpServers: {
   ...Object.fromEntries(['door', 'verify', 'ops'].map((k) => [C[k].name, { type: 'http', url: C[k].url }])), ...extras } }, null, 2) + '\n');
 
-const zipFiles = walk(APP).filter((p) => !p.includes('/.in_use/')).sort();
-const zipEntries = zipFiles.map((p) => [relative(APP, p), Buffer.from(out.has(p) ? out.get(p) : readFileSync(p))]);
-out.set(join(REPO, 'dist/frijolito-claude-plugin.zip'), zip(zipEntries));
+const pack = (dir) => zip(walk(dir).filter((p) => !p.includes('/.in_use/')).sort()
+  .map((p) => [relative(dir, p), Buffer.from(out.has(p) ? out.get(p) : readFileSync(p))]));
+out.set(join(REPO, 'dist/frijolito-claude-plugin.zip'), pack(APP));
+out.set(join(REPO, 'dist/frijolito-chrome.zip'), pack(join(REPO, 'chrome')));
 
 const core = opt('--core'), studio = opt('--studio');
 if (core) out.set(join(resolve(core), 'base44/shared/frijolitoKit.ts'), moduleSource('ts'));

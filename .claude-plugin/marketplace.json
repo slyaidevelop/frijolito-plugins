@@ -1,6 +1,6 @@
 {
   "name": "frijolito",
-  "description": "Frijolito for Claude Code: ask the concierge, follow your requests, and verify signed receipts.",
+  "description": "Frijolito for Claude: ask the concierge, run your app with Lito, follow your requests, and verify signed receipts.",
   "owner": {
     "name": "Frijolito",
     "email": "concierge@frijolito.app"
@@ -16,6 +16,12 @@
       "name": "frijolito-receipts",
       "source": "./plugins/frijolito-receipts",
       "description": "For developers, in Claude Code. Record signed, self-reported receipts with an API key, verify receipts locally, and optionally leave a receipt for each tool call.",
+      "version": "1.1.0"
+    },
+    {
+      "name": "frijolito-app",
+      "source": "./claude-app/frijolito",
+      "description": "Everything Frijolito in one plugin: Lito, your app and your Studio, requests, Roll Call, receipts and Miami44. Sign in to use your own account.",
       "version": "1.1.0"
     }
   ]

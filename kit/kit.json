@@ -59,7 +59,7 @@
         "It cannot be confirmed. Not the same as fake, and not proof either."
       ]
     ],
-    "root": "Each UTC day Frijolito signs one root over that day's receipts and anchors it in Bitcoin. If the answer says the receipt is in a daily root, mention it. A receipt from today may not be sealed yet, which is normal.",
+    "root": "Each UTC day Frijolito signs one root over that day's receipts. If the answer says the receipt is in a daily root, mention it. A receipt from today may not be sealed yet, which is normal.",
     "words": "Say \"post-quantum signatures\", never \"quantum-proof\". Anyone can also check at https://frijolito.app/verify."
   },
   "connectors": {
@@ -131,5 +131,60 @@
       "type": "http",
       "url": "https://miami44.com/api/mcp"
     }
+  },
+  "icons": {
+    "$comment": "One icon for every plugin (kit/icon/draw.py). sync.mjs copies each picture to its places.",
+    "kit/icon/tile-512.png": [
+      "plugins/frijolito/.claude-plugin/icon.png",
+      "plugins/frijolito-receipts/assets/icon.png"
+    ],
+    "kit/icon/ink-128.png": [
+      "chrome/icons/128.png"
+    ],
+    "kit/icon/ink-48.png": [
+      "chrome/icons/48.png"
+    ],
+    "kit/icon/ink-32.png": [
+      "chrome/icons/32.png"
+    ],
+    "kit/icon/ink-16.png": [
+      "chrome/icons/16.png"
+    ],
+    "kit/icon/light-1024.png": [
+      "claude-app/frijolito/assets/frijolito-bean-official.png"
+    ],
+    "kit/icon/dark-1024.png": [
+      "claude-app/frijolito/assets/frijolito-bean-dark.png"
+    ],
+    "kit/icon/light-256.png": [
+      "claude-app/frijolito/assets/frijolito-bean-composer.png"
+    ]
+  },
+  "registry": {
+    "$comment": "Entries in the public MCP Registry. sync.mjs writes kit/registry/*.json; the release sends them.",
+    "verify": {
+      "name": "io.github.slyaidevelop/frijolito-verify",
+      "title": "Frijolito Verify",
+      "connector": "verify",
+      "description": "Check any Frijolito receipt by ID. Public, read-only, no sign-in.",
+      "website": "https://frijolito.app/connectors/verify"
+    },
+    "ops": {
+      "name": "io.github.slyaidevelop/frijolito",
+      "title": "Frijolito",
+      "connector": "ops",
+      "description": "Verify Frijolito receipts, read your Frijolito context, and file or follow requests with the team.",
+      "website": "https://frijolito.app"
+    }
+  },
+  "listing": {
+    "$comment": "Words and pages a store listing shows for the public receipt checker.",
+    "name": "Frijolito",
+    "oneLine": "Check any Frijolito receipt by ID. Public, read-only, no sign-in.",
+    "tool": "verify_frijolito_receipt",
+    "docs": "https://frijolito.app/connectors/verify.html",
+    "privacy": "https://frijolito.app/connectors/verify/privacy.html",
+    "demoReceipt": "FJ-20261015-001-fa5628a78a59",
+    "unknownReceipt": "FJ-20261101-001-000000000000"
   }
 }

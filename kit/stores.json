@@ -1,0 +1,28 @@
+{
+  "$comment": "Every public place a Frijolito plugin lives. 'self' updates by itself after a release, 'release' is sent by the release, 'site' updates when the site is published, 'person' has a page only the owner can press. A 'person' place shows up on the list only when something in 'watches' changed since kit/released.json last marked it sent. 'watches' takes kit.json paths and file: paths.",
+  "places": [
+    { "id": "claude-marketplace", "name": "Claude and Claude Code", "how": "self", "watches": ["file:plugins", "file:claude-app/frijolito"],
+      "says": "Anyone who added this repo as a marketplace gets the new version. With Sync automatically on, there is nothing to press." },
+    { "id": "gemini", "name": "Gemini CLI", "how": "self", "watches": ["file:gemini-extension.json", "file:GEMINI.md", "file:commands"],
+      "says": "Reads this repo. It arrives with the next extension update." },
+    { "id": "chrome", "name": "Chrome side panel", "how": "self", "watches": ["file:chrome"],
+      "says": "Not in the Chrome store. The new ZIP is attached to the release." },
+    { "id": "registry", "name": "MCP Registry", "how": "release", "watches": ["registry", "connectors.verify.url", "connectors.ops.url"],
+      "says": "Both entries are sent by the release." },
+    { "id": "connectors", "name": "Connector wording and tools", "how": "site", "watches": ["receipts.use", "receipts.verdict", "receipts.kinds", "receipts.kindsShort", "receipts.demo", "receipts.readOnly", "rules", "doorFolds"],
+      "says": "They live on frijolito.app and client.frijolito.app. One publish there reaches Claude, ChatGPT and every other app together." },
+    { "id": "claude-directory-plugin", "name": "Claude plugin directory", "how": "person", "thenSelf": true, "watches": ["file:plugins/frijolito"],
+      "page": "https://claude.ai/directory/manage",
+      "steps": ["Open Frijolito under Submissions.", "On its Review tab, press Resubmit for review. There is nothing to upload: it reads this repo."],
+      "after": "Once it is listed, it follows this repo by itself." },
+    { "id": "claude-directory-connector", "name": "Claude directory, receipt checker", "how": "person",
+      "watches": ["listing.name", "listing.oneLine", "listing.tool", "listing.docs", "listing.privacy", "connectors.verify.url", "file:kit/icon/light-1024.png"],
+      "page": "https://claude.ai/directory/manage",
+      "steps": ["Open Frijolito under Submissions and press Edit listing.", "Paste the lines below, add the picture, and send it."],
+      "paste": { "Name": "listing.name", "Description": "listing.oneLine", "Tool": "listing.tool", "Address": "connectors.verify.url", "Documentation": "listing.docs", "Privacy": "listing.privacy" },
+      "upload": ["kit/icon/light-1024.png"] },
+    { "id": "chatgpt", "name": "ChatGPT plugin", "how": "person", "hold": "Published and left as it is. ChatGPT reads tool changes by itself every day. Its icon and words change only when you choose to send a new version.",
+      "watches": ["brand.name", "brand.support", "file:kit/icon/light-1024.png"],
+      "page": "https://platform.openai.com/plugins", "steps": [] }
+  ]
+}

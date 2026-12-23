@@ -60,7 +60,9 @@ class DirectoryRulesTest(unittest.TestCase):
         self.assertEqual(manifest["version"], json.load(open(os.path.join(REPO, "kit", "kit.json")))["release"])
         self.assertEqual(entry["version"], manifest["version"])
         self.assertEqual(entry["source"], "./plugins/frijolito")
-        self.assertTrue(os.path.isfile(os.path.join(PLUGIN, manifest["icon"])))
+        self.assertNotIn("icon", manifest)
+        self.assertTrue(os.path.isfile(os.path.join(PLUGIN, ".claude-plugin", "icon.png")))
+        self.assertNotIn("![", read(PLUGIN, "README.md"))
         for key in ("privacyPolicyUrl", "termsOfServiceUrl", "supportUrl", "documentationUrl", "homepage"):
             self.assertTrue(manifest[key].startswith("https://"), key)
         self.assertTrue(os.path.isfile(os.path.join(PLUGIN, "LICENSE")))

@@ -1,0 +1,18 @@
+{
+  "release": "1.1.0",
+  "previous": null,
+  "places": {
+    "connectors": {
+      "hash": "4567ca179c333493",
+      "sent": "1.1.0"
+    },
+    "claude-directory-connector": {
+      "hash": "cfda6e29348d53fb",
+      "sent": "1.1.0"
+    },
+    "chatgpt": {
+      "hash": "6cf372fdd6a43deb",
+      "sent": "1.1.0"
+    }
+  }
+}

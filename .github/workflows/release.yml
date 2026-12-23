@@ -1,0 +1,75 @@
+name: Update every plugin
+run-name: ${{ github.event_name == 'push' && 'Look at what is prepared' || inputs.what }}
+
+# The one button. Actions > Update every plugin > Run workflow, also from a phone.
+# "Look first" changes nothing. The others only run on main. It never submits to a
+# store: it ends with a short list of the ones that need the owner.
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: What should it do?
+        type: choice
+        default: Look first
+        options:
+          - Look first
+          - Update everything
+          - Undo the last update
+          - I updated the stores
+      note:
+        description: What changed, in a few words (optional, public)
+        type: string
+        required: false
+  push:
+    branches: [duet]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-every-plugin
+  cancel-in-progress: false
+
+jobs:
+  look:
+    name: Look first
+    if: github.event_name == 'push' || inputs.what == 'Look first'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node kit/release.mjs look
+
+  update:
+    name: ${{ inputs.what }}
+    if: github.event_name == 'workflow_dispatch' && inputs.what != 'Look first' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # main, the version tag and the release page
+      id-token: write # lets the MCP Registry see this repo is ours, with no stored key
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: ${{ inputs.what }}
+        env:
+          WHAT: ${{ inputs.what }}
+          RELEASE_NOTE: ${{ inputs.note }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Frijolito"
+          git config user.email "concierge@frijolito.app"
+          case "$WHAT" in
+            "Update everything") node kit/release.mjs release ;;
+            "Undo the last update") node kit/release.mjs undo ;;
+            "I updated the stores") node kit/release.mjs sent ;;
+          esac

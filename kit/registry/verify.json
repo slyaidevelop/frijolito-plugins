@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.slyaidevelop/frijolito-verify",
+  "title": "Frijolito Verify",
+  "description": "Check any Frijolito receipt by ID. Public, read-only, no sign-in.",
+  "version": "1.1.0",
+  "repository": {
+    "url": "https://github.com/slyaidevelop/frijolito-plugins",
+    "source": "github"
+  },
+  "websiteUrl": "https://frijolito.app/connectors/verify",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://frijolito.app/api/functions/frijolitoVerifyMcp"
+    }
+  ]
+}
