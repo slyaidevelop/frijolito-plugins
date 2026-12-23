@@ -115,11 +115,12 @@ async function testLive(kit) {
   if (bad.length) throw new Stop(`${bad.length} live ${bad.length === 1 ? 'test' : 'tests'} did not pass, so nothing went out:\n\n${bad.map((c) => `- **${c.name}:** ${c.why}`).join('\n')}`);
   return live;
 }
-/** Commit, tag and push main, the prep branch and the tag together: all of it lands or none. */
-function push(message, tags = []) {
+/** Commit, tag and push main, the prep branch and the tags together: all of it lands or none. */
+let pushed = false;
+function push(message, tag, tags = []) {
   git('add', '-A'); git('commit', '-m', message);
-  for (const t of tags) git('tag', t);
-  try { git('push', '--atomic', 'origin', 'HEAD:refs/heads/main', `HEAD:refs/heads/${PREP}`, ...tags.map((t) => `refs/tags/${t}`)); }
+  if (tag) { git('tag', tag); tags.push(tag); }
+  try { git('push', '--atomic', 'origin', 'HEAD:refs/heads/main', `HEAD:refs/heads/${PREP}`, ...tags.map((t) => `refs/tags/${t}`)); pushed = true; }
   catch (e) { throw new Stop(`GitHub did not take the update, so nothing went out. Someone may have changed main at the same moment: press again.\n\n\`\`\`\n${String(e.stderr).slice(-600)}\n\`\`\``); }
 }
 async function githubRelease(tag, notes) {
@@ -196,7 +197,7 @@ async function release(undo) {
   const state = readJson('kit/released.json');
   settle(state, kit, next, before.release); writeJson('kit/released.json', state);
   const notes = NOTE || (undo ? `Goes back to what ${before.previous} held.` : 'Every Frijolito plugin, in one update.');
-  push(`Frijolito plugins ${next}\n\n${notes}`, [...tags, `v${next}`]);
+  push(`Frijolito plugins ${next}\n\n${notes}`, `v${next}`, tags);
   const { sent, late } = await after(`v${next}`, notes);
   report(standing(kit, state), kit, { head: `${head}: ${next}`, live, sent: [...sent, ...late] });
   line(`To take this back, press the button again and choose **Undo the last update**.`);
@@ -219,8 +220,8 @@ try {
   if (!modes[MODE]) throw new Stop(`Unknown choice "${MODE}". Use look, release, undo or sent.`);
   code = await modes[MODE]();
 } catch (e) {
-  if (!(e instanceof Stop)) throw e;
-  out.length = 0; line('# Stopped. Nothing was changed'); line(); line(e.message); code = 1;
+  out.length = 0; line(pushed ? '# The update is out, but the last step stopped' : '# Stopped. Nothing went out'); line();
+  line(e instanceof Stop ? e.message : `Something unexpected happened. Show this to Claude:\n\n\`\`\`\n${String(e.stack || e).slice(0, 1200)}\n\`\`\``); code = 1;
 }
 console.log(out.join('\n'));
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, out.join('\n') + '\n');
