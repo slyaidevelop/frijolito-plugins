@@ -6,7 +6,8 @@
 //   node kit/release.mjs release   take in the duet branch, raise the version, write, test, publish
 //   node kit/release.mjs undo      put back what the release before this one held, under a new version
 //   node kit/release.mjs sent      the stores on the list were updated: clear the list
-//   --extra <file>                 more places, in the shape of kit/stores.json (never commit a private one)
+//   look --extra <file> [--mark]   also look at places kept in a file outside this repo, in the
+//                                  shape of kit/stores.json; --mark notes in that file that they are up to date
 //   --no-live                      skip the live tests (local rehearsal only; ignored on GitHub)
 //
 // Nothing leaves this machine until every test has passed, and it never submits to
@@ -53,10 +54,12 @@ function fingerprint(place, kit) {
   return h.digest('hex').slice(0, 16);
 }
 const extra = opt('--extra');
-const places = () => [...readJson('kit/stores.json').places, ...(extra ? JSON.parse(readFileSync(resolve(extra), 'utf8')).places : [])];
+const more = extra ? JSON.parse(readFileSync(resolve(extra), 'utf8')) : { places: [] };
+if (extra && MODE !== 'look') throw new Error('--extra only works with look, so nothing from that file can reach this public repo.');
+const places = () => [...readJson('kit/stores.json').places, ...more.places];
 function standing(kit, state) {
   return places().map((p) => {
-    const now = fingerprint(p, kit), was = state.places[p.id];
+    const now = fingerprint(p, kit), was = state.places[p.id] || (p.hash && p);
     const changed = now !== was?.hash, first = p.how === 'person' && p.thenSelf && !was?.sent;
     const self = p.how === 'person' && p.thenSelf && was?.sent;
     return { ...p, now, changed, how: self ? 'self' : p.how, says: self ? p.after : p.says, waiting: p.how === 'person' && !p.hold && !self && (changed || first) };
@@ -89,7 +92,7 @@ function report(list, kit, { head, live, sent = [] }) {
   });
   if (wait.length) { line('When you have done them, press the button again and choose **I updated the stores**. The list clears.'); line(); }
   line('## Everything else'); line(); line('| Place | How it updates |'); line('|---|---|');
-  for (const p of list.filter((p) => !p.waiting)) line(`| **${p.name}** | ${p.hold || p.says || 'Nothing in its listing changed.'} |`);
+  for (const p of list.filter((p) => !p.waiting)) line(`| **${p.name}** | ${p.hold ? p.hold + (p.changed ? ' Something it shows has changed since you last sent it.' : '') : p.says || 'Nothing in its listing changed.'} |`);
   line();
 }
 
@@ -170,6 +173,10 @@ async function look() {
   const live = LIVE ? await liveCheck(kit, REPO) : null;
   const list = standing(kit, state), moved = list.filter((p) => p.changed && p.how !== 'person');
   const ready = tryGit('rev-parse', '--verify', `origin/${PREP}`) ? Number(git('rev-list', '--count', `HEAD..origin/${PREP}`)) : 0;
+  if (extra && args.includes('--mark')) {
+    for (const p of more.places) p.hash = list.find((x) => x.id === p.id).now;
+    writeFileSync(resolve(extra), JSON.stringify(more, null, 2) + '\n');
+  }
   report(list, kit, { head: ready || moved.length ? `An update is ready to go out (now ${state.release})` : `Everything is in step at ${state.release}`, live });
   if (moved.length) line(`An update would reach: ${moved.map((p) => p.name).join(', ')}.`);
   return live?.checks.some((c) => !c.ok) ? 1 : 0;
