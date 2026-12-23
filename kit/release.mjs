@@ -137,10 +137,11 @@ async function githubRelease(tag, notes) {
   }
 }
 async function sendRegistry() {
-  const base = 'https://registry.modelcontextprotocol.io/v0.1';
-  const id = await fetch(`${process.env.ACTIONS_ID_TOKEN_REQUEST_URL}&audience=mcp-registry`, { headers: { authorization: `Bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}` } });
+  const host = 'https://registry.modelcontextprotocol.io', base = `${host}/v0.1`;
+  // The registry only takes a sign-in made out to its own address.
+  const id = await fetch(`${process.env.ACTIONS_ID_TOKEN_REQUEST_URL}&audience=${encodeURIComponent(host)}`, { headers: { authorization: `Bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}` } });
   const s = await fetch(`${base}/auth/github-oidc`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ oidc_token: (await id.json()).value }) });
-  if (!s.ok) throw new Error(`sign-in answered ${s.status}`);
+  if (!s.ok) throw new Error(`sign-in answered ${s.status}: ${(await s.text()).slice(0, 200)}`);
   const { registry_token } = await s.json();
   for (const f of ['verify', 'ops']) {
     const entry = readJson(`kit/registry/${f}.json`);
@@ -156,6 +157,25 @@ async function after(tag, notes) {
   if (!CI) return { sent: ['Rehearsal: the GitHub release and the MCP Registry were not contacted.'], late };
   await go('The GitHub release', () => githubRelease(tag, notes), `Files for ${tag.slice(1)} are on the release page.`);
   await go('The MCP Registry', sendRegistry, 'Both MCP Registry entries are updated.');
+  return { sent, late };
+}
+/** What an earlier press could not deliver goes out on the next one, without a new version. */
+async function catchUp(kit) {
+  const sent = [], late = [];
+  if (!CI) return { sent, late };
+  const go = async (name, f, ok) => { try { if (await f()) sent.push(ok); } catch (e) { late.push(`**${name} did not go through** (${String(e.message).slice(0, 160)}). Press again to send it once more.`); } };
+  const tag = `v${kit.release}`;
+  await go('The GitHub release', async () => {
+    const r = await fetch(`${process.env.GITHUB_API_URL}/repos/${process.env.GITHUB_REPOSITORY}/releases/tags/${tag}`, { headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json' } });
+    if (r.status !== 404) return false;
+    await githubRelease(tag, 'Every Frijolito plugin, in one update.'); return true;
+  }, `Files for ${kit.release} are on the release page.`);
+  await go('The MCP Registry', async () => {
+    const entries = ['verify', 'ops'].map((f) => readJson(`kit/registry/${f}.json`));
+    const now = await Promise.all(entries.map((e) => registryNow(e.name)));
+    if (entries.every((e, i) => now[i]?.version === e.version)) return false;
+    await sendRegistry(); return true;
+  }, 'Both MCP Registry entries are updated.');
   return { sent, late };
 }
 function settle(state, kit, next, previous) {
@@ -194,7 +214,11 @@ async function release(undo) {
   } else {
     const took = takeInPrep(), kit = readJson('kit/kit.json'), state = readJson('kit/released.json');
     const same = !standing(kit, state).some((p) => p.changed && p.how !== 'person');
-    if (same && !took) { report(standing(kit, state), kit, { head: `Nothing to update. Everything is in step at ${state.release}`, live: await testLive(kit) }); return 0; }
+    if (same && !took) {
+      const live = await testLive(kit), { sent, late } = await catchUp(kit);
+      report(standing(kit, state), kit, { head: sent.length || late.length ? `Finishing the last update: ${state.release}` : `Nothing to update. Everything is in step at ${state.release}`, live, sent: [...sent, ...late] });
+      return late.length ? 1 : 0;
+    }
     head = 'Every plugin is updated';
   }
   const next = bump(before.release), kit = readJson('kit/kit.json');
