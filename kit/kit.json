@@ -1,6 +1,6 @@
 {
   "$comment": "The one source for every Frijolito plugin and connector. Change it here, run `node kit/sync.mjs`, and every target updates together. `node kit/sync.mjs --check` fails if anything has drifted.",
-  "release": "1.1.0",
+  "release": "1.1.1",
   "brand": {
     "name": "Frijolito",
     "agent": "Lito",

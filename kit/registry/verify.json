@@ -3,7 +3,7 @@
   "name": "io.github.slyaidevelop/frijolito-verify",
   "title": "Frijolito Verify",
   "description": "Check any Frijolito receipt by ID. Public, read-only, no sign-in.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "repository": {
     "url": "https://github.com/slyaidevelop/frijolito-plugins",
     "source": "github"

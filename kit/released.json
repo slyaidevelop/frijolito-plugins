@@ -1,10 +1,9 @@
 {
-  "release": "1.1.0",
-  "previous": null,
+  "release": "1.1.1",
+  "previous": "1.1.0",
   "places": {
     "connectors": {
-      "hash": "4567ca179c333493",
-      "sent": "1.1.0"
+      "hash": "4567ca179c333493"
     },
     "claude-directory-connector": {
       "hash": "cfda6e29348d53fb",
@@ -13,6 +12,19 @@
     "chatgpt": {
       "hash": "before-the-clean-icon",
       "sent": "1.1.0"
-    }
+    },
+    "claude-marketplace": {
+      "hash": "9d288212732001f9"
+    },
+    "gemini": {
+      "hash": "5575884da2efbe16"
+    },
+    "chrome": {
+      "hash": "7029e80c4dde3ee9"
+    },
+    "registry": {
+      "hash": "2b77e5c8645a8cee"
+    },
+    "claude-directory-plugin": {}
   }
 }

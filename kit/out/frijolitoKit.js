@@ -1,8 +1,8 @@
 // GENERATED from frijolito-plugins/kit/kit.json by kit/sync.mjs. Do not edit by hand:
 // change the kit and run `node kit/sync.mjs --core <core> --studio <studio>`.
-// kit-release: 1.1.0
-// kit-hash: 417ef55d72d255535bc24a31662790c3922981d6b81b4e397927b6f6cb5662e2
-export const KIT_RELEASE = "1.1.0";
+// kit-release: 1.1.1
+// kit-hash: 2f668fd0dea4b60679cb34a70876cdae2654e1577168f0aea629f3dd41203652
+export const KIT_RELEASE = "1.1.1";
 export const BRAND = Object.freeze({"name":"Frijolito","agent":"Lito","site":"https://frijolito.app","support":"concierge@frijolito.app","icon":"https://frijolito.app/brand/icon-512.png","verifyPage":"https://frijolito.app/verify","colors":{"ink":"#171614","cream":"#F7F3EC","signal":"#FB7421","blackbean":"#1F1D1B"}});
 export const RULES = Object.freeze({"ownerYes":"Frijolito never sends, posts, pays, publishes or deletes without the owner's yes.","appCount":"Never say how many apps Frijolito has; say the collection keeps growing.","noPromises":"Never promise prices, timelines or that an app is already theirs.","member":"Never mention Base44, servers, tokens or codes. Call it their app, Lito and Studio.","memberSigned":"An FJ- id from these cards: check_signed. Call these signed changes, not receipts."});
 export const RECEIPT_LINES = Object.freeze({"use":"Use verify_frijolito_receipt when someone shares a receipt ID (starts with FJ- or FJ2-) or a 64-character receipt hash and wants to know if it is real.","verdict":"Report the verdict exactly as returned: VALID, INVALID or UNKNOWN.","kinds":"FJ2- receipts come from an outside system, such as Shopify, reporting the event to Frijolito. FJ- receipts are self-reported by an app and then signed by Frijolito; never call them independently witnessed or proof that the moment happened.","kindsShort":"whether it came from an outside system reporting the event (FJ2-, such as Shopify) or was self-reported by an app and signed (FJ-)","demo":"A demo receipt is a test, not a real business event.","readOnly":"Checking a receipt only reads; it cannot create, change or delete receipts."});

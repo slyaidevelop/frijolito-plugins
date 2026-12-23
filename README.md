@@ -90,7 +90,7 @@ To update them all: **Actions > [Update every plugin](https://github.com/slyaide
 It never submits to a store. It ends with the stores whose listing changed, each with its page and what to paste. By hand, the same thing is `node kit/release.mjs look`.
 
 Release <!-- kit:release -->
-**1.1.0**
+**1.1.1**
 <!-- /kit:release -->
 
 ## Support
