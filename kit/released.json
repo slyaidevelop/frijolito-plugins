@@ -1,6 +1,6 @@
 {
-  "release": "1.1.1",
-  "previous": "1.1.0",
+  "release": "1.1.2",
+  "previous": "1.1.1",
   "places": {
     "connectors": {
       "hash": "4567ca179c333493"
@@ -14,7 +14,7 @@
       "sent": "1.1.0"
     },
     "claude-marketplace": {
-      "hash": "9d288212732001f9"
+      "hash": "0b6f4127e643a7d9"
     },
     "gemini": {
       "hash": "5575884da2efbe16"

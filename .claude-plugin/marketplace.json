@@ -10,19 +10,19 @@
       "name": "frijolito",
       "source": "./plugins/frijolito",
       "description": "Check any Frijolito receipt, with no account and no key. Invited Frijolito members can also ask Frijolito, file requests and follow their work.",
-      "version": "1.1.1"
+      "version": "1.1.2"
     },
     {
       "name": "frijolito-receipts",
       "source": "./plugins/frijolito-receipts",
       "description": "For developers, in Claude Code. Record signed, self-reported receipts with an API key, verify receipts locally, and optionally leave a receipt for each tool call.",
-      "version": "1.1.1"
+      "version": "1.1.2"
     },
     {
       "name": "frijolito-app",
       "source": "./claude-app/frijolito",
       "description": "Everything Frijolito in one plugin: Lito, your app and your Studio, requests, Roll Call, receipts and Miami44. Sign in to use your own account.",
-      "version": "1.1.1"
+      "version": "1.1.2"
     }
   ]
 }
