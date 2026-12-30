@@ -101,7 +101,10 @@ class BehaviourTest(unittest.TestCase):
         self.assertIn("prefix alone", skill)
         self.assertIn("wait for a clear yes", skill)
         self.assertIn("Never ask for a password", skill)
-        self.assertIn("does not record new receipts", skill)
+        self.assertIn("Nothing in this plugin records a receipt by itself", skill)
+        self.assertIn("invite-only", skill)
+        self.assertIn("by invite", read(PLUGIN, "README.md"))
+        self.assertIn("without `confirm`", read(PLUGIN, "commands", "request.md"))
 
 
 if __name__ == "__main__":

@@ -7,16 +7,18 @@ description: Use when the user wants to talk to Frijolito, file or follow a requ
 
 Frijolito is a build companion and a notary. This plugin connects to two Frijolito servers:
 
-- `frijolito` is the signed-in person's own Frijolito account: the concierge, their requests, their context. It never reads anyone else's data.
+- `frijolito` is the signed-in person's own Frijolito account: the concierge, their requests, their context. Accounts are by invite.
 - `frijolito-verify` checks receipts. It is public and read-only, with no sign-in and no key.
 
 ## First run
 
-Keep it to one line: verifying a receipt works right away, and anything about their account opens a browser once to sign in. Do not walk through settings unless asked.
+Keep it to one line: verifying a receipt works right away, and everything else needs an invited Frijolito account, which opens a browser once to sign in. Do not walk through settings unless asked.
 
 ## Signing in
 
 The first call to a `frijolito` tool opens a browser to sign in. If the tools are missing or answer 401, tell the user to reconnect **frijolito** (in Claude Code: run `/mcp`, choose **frijolito** and authenticate), then try again. Never ask for a password, a code or a token in the conversation.
+
+Frijolito is invite-only. If the person has no account, or a tool refuses them, say so plainly, point them to https://frijolito.app/join to ask for one, and offer to check a receipt instead. Do not keep retrying.
 
 ## Account tools
 
@@ -28,11 +30,14 @@ The first call to a `frijolito` tool opens a browser to sign in. If the tools ar
 | `invoke_file_frijolito_request` | Files new work on the request queue | Yes |
 | `message_frijolito` | Talks to Frijolito, the concierge | Yes |
 
-The server may offer more tools than these. Read each tool's own description before using it.
+The server also offers tools to add a build note, ask for a specialist review, make or edit a public website, seal a receipt and read a shared prompt. Use one only when the person asks for that. Read its description first, and tell them what can't be taken back: a sealed receipt is permanent, and a new site and its code are public.
+
+Tools marked for operators, admins or the owner belong to Frijolito's own team. Do not call or offer them to anyone else.
 
 ## Rules
 
 - Before any tool that writes, show exactly what will be sent and wait for a clear yes.
+- Where a tool takes `confirm`, call it first without `confirm`. Nothing is written, and it returns a preview. Show that preview, and call again with `confirm: true` only after a yes to it. If a detail changes, preview again.
 - When filing a request, pass a `client_ref` and reuse it on a retry, so a retry never files twice.
 - Filing a request does not approve, build or charge anything. Say so if asked.
 - When drafting for the person, use the voice in `invoke_my_frijolito_context` and avoid their listed phrases.
@@ -63,4 +68,4 @@ A demo receipt is a test, not a real business event. Each UTC day Frijolito sign
 Say "post-quantum signatures", never "quantum-proof". Anyone can also check at https://frijolito.app/verify.
 <!-- /kit:receipts -->
 
-This plugin does not record new receipts.
+Nothing in this plugin records a receipt by itself. Seal one only when the person asks, and only after a yes to its preview.

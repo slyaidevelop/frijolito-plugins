@@ -9,7 +9,7 @@
     {
       "name": "frijolito",
       "source": "./plugins/frijolito",
-      "description": "Ask Frijolito, file and follow requests with the team, and verify signed receipts. Verifying needs no account and no key.",
+      "description": "Check any Frijolito receipt, with no account and no key. Invited Frijolito members can also ask Frijolito, file requests and follow their work.",
       "version": "1.1.1"
     },
     {

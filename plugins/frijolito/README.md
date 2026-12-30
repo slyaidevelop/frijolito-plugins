@@ -1,6 +1,8 @@
 # Frijolito
 
-Ask Frijolito, follow your requests, and verify signed receipts from Claude Code.
+Check any Frijolito receipt from Claude. If you have a Frijolito account, you can also ask Frijolito, file requests and follow your work.
+
+**Anyone can check a receipt, with no account.** Everything else needs a Frijolito account, and accounts are by invite. You can ask for one at [frijolito.app/join](https://frijolito.app/join).
 
 ## Install
 
@@ -12,18 +14,25 @@ On older versions of Claude Code, run `/plugin marketplace add slyaidevelop/frij
 
 ## First run
 
-Nothing to set up. Verifying a receipt works right away, with no account and no key. The first time you ask Frijolito something about your account, your browser opens once to sign in.
+Nothing to set up. Verifying a receipt works right away, with no account and no key. If you have a Frijolito account, your browser opens once to sign in the first time you use it.
+
+## Try it
+
+- *"Check receipt FJ-20261015-001-fa5628a78a59."* This is a demo receipt, and it works without an account.
+- *"What does a valid FJ- receipt prove, and what doesn't it prove?"* No account needed.
+- *"Where do my Frijolito requests stand?"* Needs an account.
+- *"File a request with Frijolito: add our holiday hours to the site."* Needs an account. Claude shows you the request first.
 
 ## Commands
 
 | Command | What it does | Needs |
 |---|---|---|
-| `/frijolito:ask` | Talk to Frijolito, the concierge | Sign-in |
-| `/frijolito:request` | File a request with the team. Claude shows it to you first and waits for your yes | Sign-in |
-| `/frijolito:status` | Your requests and open projects, with anything waiting on you at the top | Sign-in |
+| `/frijolito:ask` | Talk to Frijolito, the concierge | An account |
+| `/frijolito:request` | File a request with the team. Claude shows it to you first and waits for your yes | An account |
+| `/frijolito:status` | Your requests and open projects, with anything waiting on you at the top | An account |
 | `/frijolito:verify` | Check a receipt ID or hash: **VALID**, **INVALID** or **UNKNOWN** | Nothing |
 
-You can also just ask in plain language: *"Check receipt FJ-20261014-001-f4094fcae7d7."*
+You can also just ask in plain language.
 
 ## Receipts
 
@@ -42,32 +51,41 @@ Nothing runs on your computer. The plugin holds instructions for Claude and the 
 
 | Server | Address | Sign-in |
 |---|---|---|
-| Your Frijolito account | `https://frijolito.app/api/mcp` | Once, in your browser |
+| Your Frijolito account | `https://frijolito.app/api/mcp` | Once, in your browser, with an invited account |
 | Receipt verifier | `https://frijolito.app/api/functions/frijolitoVerifyMcp` | None |
 
-The account server only ever sees your own account. Filing a request does not approve, build or charge anything. If the account tools go missing, reconnect **frijolito** (in Claude Code, run `/mcp`).
+The account server answers only for the account you sign in with. The four commands above use a few of its tools. It also offers these, and Claude uses them only when you ask:
+
+- **Notes and reviews:** add a note to one of your own projects, or ask for a specialist to look at it.
+- **Websites:** make or edit a free public website of your own. A new site is public, its code is public, and it is announced in Frijolito's Discord. An edit replaces the live site.
+- **Receipts:** seal a signed receipt under your account. It is permanent, and anyone with its ID can check it.
+- **Shared prompts:** read a prompt that a member chose to share.
+- **Team tools:** some tools are for Frijolito's own team and refuse everyone else.
+
+Filing a request does not approve, build or charge anything. If the account tools go missing, reconnect **frijolito** (in Claude Code, run `/mcp`).
 
 ## Safety by design
 
-- **Nothing is sent without your yes.** Before filing a request, Claude shows you the title and summary and waits.
+- **A preview before anything is written.** Filing, noting, asking for a review, sealing, and making or editing a site each return a preview first. Nothing is written until you say yes to it.
+- **Asking is a conversation.** What you say with `/frijolito:ask` goes to Frijolito as you wrote it, and Frijolito can act on your own projects, so say only what you want done.
 - **Verifying is read-only.** It needs no account and changes nothing.
 - **No keys.** The plugin has no settings and asks for no API key, password or token.
-- **No recording.** This plugin does not create receipts. Developers who want to record receipts from Claude Code can use the separate Frijolito Receipts plugin in the same repository.
+- **No automatic recording.** Nothing you do in Claude is recorded as a receipt by itself. A receipt is sealed only when you ask for one and say yes to its preview.
 
 ## Data handling
 
 This plugin talks only to `https://frijolito.app`.
 
-- **Asking, requests and status** go to your own Frijolito account after you sign in: what you type, and the title and summary of a request you approve.
+- **Asking, requests and status** go to your own Frijolito account after you sign in: what you type to Frijolito, and the details of anything you approve, such as a request, a note, a site or a receipt.
 - **Verifying** sends the receipt ID or hash you provide. The verifier's own [privacy page](https://frijolito.app/connectors/verify/privacy) says what it keeps.
 - Receipts are public by design: anyone with a receipt ID can verify it and see what it records.
-- No data is sent to anyone other than Frijolito, and the plugin stores nothing on your computer.
+- The plugin itself sends data only to Frijolito and stores nothing on your computer. The [privacy policy](https://frijolito.app/privacy) says what Frijolito keeps and which services it relies on.
 
-See Frijolito's [privacy policy](https://frijolito.app/privacy) and [terms](https://frijolito.app/terms).
+See also Frijolito's [terms](https://frijolito.app/terms).
 
 ## Support
 
-Questions, key requests or problems: **concierge@frijolito.app** · [frijolito.app](https://frijolito.app)
+Questions or problems: **concierge@frijolito.app** · [frijolito.app](https://frijolito.app)
 
 ## License
 
